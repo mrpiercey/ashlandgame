@@ -1,7 +1,7 @@
 # Ashland Elementary – 26/27
 
 A Final-Fantasy-3-(SNES)-style exploration game that lets students wander Ashland
-Elementary before the school year starts, learn where the classrooms are, and meet
+Elementary, learn where the classrooms are, and meet
 their teachers. No battles — the quest is to find the four missing golden letters
 **S, O, A, R** (hidden with 4 random teachers every time the game loads) and bring
 them to **Mrs. Walker**, the principal.
@@ -39,8 +39,8 @@ lead outside and are locked until the first day of school.
 Built from the real floor maps:
 
 - **Middle floor** (start): Front Office, Nurse, Mrs. Todd's Office, Mrs. Walker's
-  Office, Bookkeeper's Office (staff only -- nobody in it, and students can
-  never go in), Cafeteria, Dance & Drama (around the corner from the
+  Office, Bookkeeper's Office (students can never go in -- Ms. Cruse, the
+  bookkeeper, stands in the hallway outside its door), Cafeteria, Dance & Drama (around the corner from the
   cafeteria), the two purple exterior doors, stairs up + down.
 - **Top floor**: classrooms 214–235 around the ring hallway; 200, 201, 205, 212,
   213 and the Library/Media Arts in the inner core; four stairwells down.

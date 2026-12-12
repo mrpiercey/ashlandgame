@@ -248,7 +248,7 @@ var G = window.G = window.G || {};
 
   function init() {
     // every room with a teacher except the principal can hold a letter
-    // (co-teachers like Mrs. Songstad defer to their room's main teacher)
+    // (co-teachers like Mr. Love defer to their room's main teacher)
     var eligible = Object.keys(G.TEACHERS).filter(function (id) {
       return id !== 'm-walker' && !G.TEACHERS[id].noLetter && G.ROOMS[id];
     });
@@ -410,9 +410,9 @@ var G = window.G = window.G || {};
     var pp = G.pronounsFor(roomId);
     var pronounPlace = d.num ? G.Lang.f(pp.poss + ' room (Room {num})', { num: d.num }) : place;
     var hints = [
-      G.Lang.f('I heard {who} found something shiny while setting up! Check {place}, {where}.', { who: d.who, place: pronounPlace, where: where }),
+      G.Lang.f('I heard {who} found something shiny! Check {place}, {where}.', { who: d.who, place: pronounPlace, where: where }),
       G.Lang.f('Psst... someone spotted a golden letter in {place}, {where}!', { place: place, where: where }),
-      G.Lang.f('Try {place}, {where} -- Eddie was flying around in there all summer!', { place: place, where: where })
+      G.Lang.f('Try {place}, {where} -- Eddie was flying around in there!', { place: place, where: where })
     ];
     pendingHint = { letter: letter, roomId: roomId, by: hinterRoomId };
     noteProgress(); // a real clue counts as making headway
@@ -488,7 +488,7 @@ var G = window.G = window.G || {};
   }
   // an excited one-liner for the rest of the cafeteria crew
   var SUSHI_STAFF = [
-    'Did you hear?! SUSHI every day! I have been practicing my chopsticks ALL summer!',
+    'Did you hear?! SUSHI every day! I have been practicing my chopsticks ALL week!',
     'Dragon rolls?! From Osaka and Toku?! This is the best news the cafeteria has EVER had!',
     'A REVOLVING sushi restaurant! Can you imagine?! I am SO excited I can barely serve lunch!',
     'Sushi day, EVERY day! Mrs. Adams is a genius. Grab a plate, it goes round and round!'
@@ -496,7 +496,7 @@ var G = window.G = window.G || {};
 
   function teacherDialogue(roomId, onClose) {
     var t = G.TEACHERS[roomId];
-    // co-teachers (t-233b) borrow their shared room's info
+    // co-teachers (t-216b) borrow their shared room's info
     var room = G.ROOMS[roomId] || G.ROOMS[t.roomOf];
     var name = t.name.toUpperCase();
     var pages = [];
@@ -578,7 +578,7 @@ var G = window.G = window.G || {};
           : 'It is somewhere in this room... go look around, and be ready!';
         pages.push({
           name: name,
-          text: G.Lang.f('Oh! Eddie the Eagle dropped the golden letter {letter} in here while he was helping me set up!', { letter: letter })
+          text: G.Lang.f('Oh! Eddie the Eagle dropped the golden letter {letter} in here when he flew through my room!', { letter: letter })
         });
         pages.push({ name: name, text: spotText });
       }
@@ -667,7 +667,7 @@ var G = window.G = window.G || {};
     "Hmmm... I haven't seen any of those golden SOAR letters in here.",
     "A golden letter? In MY room? I've looked everywhere -- nothing but glue sticks and dry-erase markers.",
     "No letters here, I'm afraid. And believe me, I would have noticed something THAT sparkly.",
-    "I've been setting up all week and I haven't spotted a single golden letter.",
+    "I've been in here all week and I haven't spotted a single golden letter.",
     'Golden letters? Not in my room! I even checked under the rug.',
     "Nope, no letters in here. I just cleaned every shelf, so I'm SURE.",
     'I wish I had one of those letters to show you, but my room is letter-free.',
@@ -751,14 +751,14 @@ var G = window.G = window.G || {};
   // the big shared pool: forty school-positive lines, nothing personal.
   // every teacher draws a different dozen, so no two neighbors sound alike
   var FORWARD = [
-    'I cannot WAIT for the first day of school!',
+    'I love coming to school every single day!',
     'This year is going to be one to remember. I can feel it!',
     'We have so many fun things planned for this year!',
-    'I am SO excited to meet all my new students!',
-    'The first week of school is my favorite week of the whole year!',
+    'I am SO glad you came to say hello!',
+    'Every week at Ashland is my favorite week!',
     'Big things are coming this year. BIG things!',
-    'Every new school year feels like a brand new adventure!',
-    'New year, new friends, new things to learn. I love it!',
+    'Every school day feels like a brand new adventure!',
+    'New friends, new things to learn. I love it!',
     'Mistakes are proof that you are trying. We LOVE mistakes here!',
     'Ask questions! Great questions are how great learning starts.',
     'Readers are leaders. Grab a book every chance you get!',
@@ -790,7 +790,7 @@ var G = window.G = window.G || {};
     'If you see someone sitting alone, invite them in. That is the Eagle way.',
     'Learning is not a race. Go at YOUR pace and keep going!',
     'Practice makes progress. Progress makes pride!',
-    'One day soon this hallway will be FULL of happy noise. I cannot wait!'
+    'I love when this hallway is FULL of happy noise!'
   ];
 
   // specials teachers describe (generically) what their class does
@@ -859,9 +859,9 @@ var G = window.G = window.G || {};
 
   function personalLines(roomId, t) {
     var hiLines = [
-      'I LOVE meeting new students before the year starts!',
+      'I LOVE it when students stop by to say hello!',
       'Welcome to Ashland -- this year is going to be great!',
-      'Hey there, future Eagle! Ready to SOAR this year?',
+      'Hey there, Eagle! Ready to SOAR today?',
       'Thanks for stopping by my room!'
     ];
     var lines = [hiLines[chash(roomId + 'hi') % hiLines.length]];
@@ -1358,16 +1358,16 @@ var G = window.G = window.G || {};
   var PARTY_LINES = [
     'Thank you for bringing our letters home!',
     'You found every letter AND came to say hi. INCREDIBLE!',
-    'This is the best back-to-school party EVER!',
+    'This is the best party Ashland has EVER had!',
     'Nice moves! You have earned this dance!',
     'S-O-A-R! S-O-A-R! Sing it with me!',
     'The banner looks PERFECT thanks to you!',
     'You are a true Ashland Eagle!',
     'I told everyone about the student who saved our SOAR expectations!',
     'Best. Scavenger. Hunt. EVER!',
-    'You came and met me during the busiest week of the year. That means a lot!',
+    'You came and said hello to me. That means a lot!',
     'When I heard the news, I cheered out loud!',
-    'The 26/27 school year is going to be AMAZING because of you!',
+    'Ashland is an AMAZING place because of you!',
     'DJ Eddie is playing my favorite song!',
     'Look at that banner shine! You did that!',
     'Three cheers for our letter finder! Hip hip HOORAY!',
@@ -1382,8 +1382,8 @@ var G = window.G = window.G || {};
     'I could not stop smiling when the last letter went up!',
     'This party has your name all over it!',
     'Eddie has not stopped squawking about you!',
-    'What a school year this is going to be!',
-    'You made back-to-school feel like a celebration!'
+    'What a day this turned out to be!',
+    'You made an ordinary day feel like a celebration!'
   ];
 
   // a few guests get lines written just for them
@@ -1604,7 +1604,7 @@ var G = window.G = window.G || {};
     } else if (metWalker) {
       // heard the story already AND been briefed -- just a nudge
       pages = [
-        { name: 'EDDIE THE EAGLE', text: 'SQUAWK! Mrs. Walker filled you in, right? Talk to the teachers in their rooms -- they keep spotting my letters while they set up!' }
+        { name: 'EDDIE THE EAGLE', text: 'SQUAWK! Mrs. Walker filled you in, right? Talk to the teachers in their rooms -- they keep spotting my letters!' }
       ];
     }
     G.Dialogue.start(pages, { onDone: onClose });

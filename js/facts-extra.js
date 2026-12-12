@@ -146,7 +146,7 @@ G.FACTS_EXTRA = {
     "The mat is the doorway's handshake."
   ],
   "purple": [
-    "On the first day, these doors open bright and early.",
+    "Every morning, these doors open bright and early.",
     "The buses will line up right out there.",
     "Sunlight comes through even when the doors are locked.",
     "Car riders, walkers, bus riders -- everyone comes through here.",
@@ -398,7 +398,7 @@ G.FACTS_EXTRA = {
   ],
   "couch": [
     "Class couches are a privilege AND a delight.",
-    "The cushions have been fluffed for day one.",
+    "The cushions have been freshly fluffed.",
     "Reading on a couch adds ten percent more enjoyment. Proven.",
     "It seats three, or four very good friends.",
     "No standing on it. The couch has rules.",
@@ -591,7 +591,7 @@ G.FACTS_EXTRA = {
   "bulletinP": [
     "Bulletin borders come in every pattern imaginable.",
     "The stapler works overtime on this board.",
-    "By October, this board will be COVERED in great work.",
+    "By spring, this board will be COVERED in great work.",
     "Push pins are tiny and mighty.",
     "Teachers redecorate it for every season.",
     "This board is basically a frame waiting for your art."

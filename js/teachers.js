@@ -12,16 +12,16 @@ var G = window.G = window.G || {};
 
 (function () {
   var QUIRKS = [
-    "I've been decorating my room all summer!",
+    "I love decorating my room!",
     "I hope you like to read, because I LOVE books!",
     "We're going to do so many fun projects this year!",
     "Did you know I have a class pet? You'll meet them soon!",
-    "I can't wait to see everyone on the first day!",
+    "I love seeing everyone every morning!",
     "Recess is my favorite subject... don't tell anyone!",
     "I put up a brand new bulletin board. Did you see it?",
     "This is going to be the BEST school year ever!",
     "I've got a whole shelf of new markers ready to go!",
-    "Remember to bring your biggest smile on day one!"
+    "Remember to bring your biggest smile every day!"
   ];
 
   // deterministic pick so each teacher always looks the same
@@ -68,8 +68,8 @@ var G = window.G = window.G || {};
   T['m-todd'] = auto('m-todd', 'Mrs. Todd');
   T['m-nurse'] = auto('m-nurse', 'Nurse Maria');
   T['m-front'] = auto('m-front', 'Mrs. Coleman');
-  // the bookkeeper's office (m-eagles) has no one in it: students can't go in,
-  // so there is nobody to meet and its door sign just names the room
+  // the bookkeeper's office (m-eagles) is the one room students can't go in,
+  // so Ms. Cruse (staff-cruse, below) stands in the hallway outside its door
   T['m-caf'] = auto('m-caf', 'Mrs. Adams');
 
   // Basement / downstairs
@@ -90,8 +90,8 @@ var G = window.G = window.G || {};
     205: 'Mrs. Lewis',
     212: 'Mrs. Myers',
     213: 'Mrs. Smith',
-    214: 'Mr. Foster',     // placeholder
-    215: 'Mrs. Hill',
+    214: 'Mrs. Hill',
+    215: 'Mrs. Songstad',
     216: 'Mr. Richards',
     217: 'Mr. Piercey',
     218: 'Ms. White',
@@ -123,12 +123,6 @@ var G = window.G = window.G || {};
   T['t-221'].spriteOv.style = 1;      // long hair
   T['t-221'].spriteOv.outfit = 14;    // Rose dress
   T['t-221'].sprite = G.Sprites.cfgFrom(T['t-221'].spriteOv);
-
-  // Room 233 is team-taught: Mrs. Patel AND Mrs. Songstad share it
-  T['t-233'].co = 'Mrs. Songstad';
-  T['t-233b'] = auto('t-233b', 'Mrs. Songstad');
-  T['t-233b'].roomOf = 't-233';    // she lives in room 233's map
-  T['t-233b'].noLetter = true;     // the room's letter is handled by Mrs. Patel
 
   // Mr. Love works alongside Mr. Richards in room 216
   T['t-216b'] = {
@@ -190,6 +184,11 @@ var G = window.G = window.G || {};
   staff('staff-helton', 'Mrs. Helton', { style: 1, skin: 0, hairColor: 6, outfit: 3 },
     { intro: "Hi there! I'm Mrs. Helton. If you ever need help finding your way, just ask me!" });
   staff('staff-garcia', 'Mrs. Garcia', { style: 1, skin: 5, hairColor: 1, outfit: 6 }, { roomOf: 't-224' });
+  // the bookkeeper stands outside her office door on the middle floor
+  // (students are never let into the office itself). Her look is the one
+  // designed for the office in the room editor.
+  staff('staff-cruse', 'Ms. Cruse', { style: 1, skin: 1, hairColor: 2, outfit: 9, glasses: false, gender: 'f' },
+    { intro: "Hi there! I'm Ms. Cruse, Ashland's bookkeeper! I'm new to Ashland this year, and I already LOVE it here!" });
   // teacher support, roaming the halls
   staff('staff-kjackson', 'Ms. Kay Jackson', { style: 1, skin: 0, hairColor: 6, outfit: 1 },
     { intro: "Hi! I'm Ms. Kay Jackson, the district's mental health specialist for kids. I'm someone you can ALWAYS talk to!" });
@@ -223,6 +222,9 @@ var G = window.G = window.G || {};
   try {
     var overrides = JSON.parse(localStorage.getItem('ashland-teacher-names') || '{}');
     Object.keys(overrides).forEach(function (id) {
+      // a name saved in this browser for someone who has since left the
+      // school must not come back over the current roster
+      if (overrides[id] === 'Mr. Jones') return;
       if (T[id] && overrides[id]) T[id].name = overrides[id];
     });
   } catch (e) { /* ignore bad saved data */ }

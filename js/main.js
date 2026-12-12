@@ -1263,6 +1263,7 @@ var G = window.G = window.G || {};
         n.timer = 1 + Math.random() * 2;
         n.anim = 0;
       }
+      if (n.stay) return; // posted at one spot (Ms. Cruse by her office door)
       if (eagle) {
         // every few seconds Eddie spreads his wings for a beat as he roams --
         // just a happy stretch, not flying
@@ -1600,7 +1601,7 @@ var G = window.G = window.G || {};
     if (tileType === 'purple' && bumpCooldown <= 0) {
       bumpCooldown = 2;
       G.Audio.sfx('locked');
-      G.Dialogue.start([{ text: 'The doors to outside are locked until the first day of school!' }]);
+      G.Dialogue.start([{ text: 'The doors to outside are locked. The missing letters are somewhere inside!' }]);
     }
   }
 
@@ -2415,7 +2416,7 @@ var G = window.G = window.G || {};
 
   // ---- the MAHJONG bookshelves --------------------------------------------
   // four rooms hide a copy of the strange kindergarten book: Mrs. Messer
-  // (224), Mrs. Patel and Mrs. Songstad (233), Mrs. Myers (212) and
+  // (224), Mrs. Patel (233), Mrs. Myers (212) and
   // Mrs. Mulert (230). Each shelf reads like any classroom shelf at first,
   // but the sixth look finds a book that should NOT exist -- and its title
   // is a secret code too. Each room keeps its own count and its own floor.
@@ -2525,11 +2526,11 @@ var G = window.G = window.G || {};
   var SW_END_PAD = 3;               // last words leave before the music does
 
   var SW_CRAWL = [
-    'It is a new school year.',
+    'It is a time of adventure.',
     '',
-    'Ashland students, returning',
-    'from a summer of adventure,',
-    'are ready for another year',
+    'Ashland students, brave',
+    'and curious as ever,',
+    'are ready for another day',
     'of learning, friendship,',
     'and discovery.',
     '',
@@ -3290,14 +3291,14 @@ var G = window.G = window.G || {};
       "The politest part of the floor."
     ],
     "purple": [
-      "Glass doors to outside. Locked until the first day of school!",
-      "You can see summer out there.",
+      "Glass doors to outside. Locked while the letter hunt is on!",
+      "You can see the sky out there.",
       "Locked tight. Safety first!",
-      "Soon these doors will be FULL of students.",
+      "Every morning these doors are FULL of students.",
       "The sunshine is just visiting for now."
     ],
     "deskS": [
-      "A student desk, all ready for day one.",
+      "A student desk, all ready for learning.",
       "Somebody amazing is going to sit here.",
       "Fresh pencils fit perfectly inside.",
       "No gum under THIS desk. Let's keep it that way!",
@@ -3418,12 +3419,12 @@ var G = window.G = window.G || {};
     "cubbies": [
       "Cubbies! One for every student.",
       "Backpacks, coats, and lunchboxes go here.",
-      "Every cubby gets a name tag on day one.",
+      "Every cubby has a name tag on it.",
       "Ashland blue, of course.",
       "A tidy cubby is a happy cubby."
     ],
     "clock": [
-      "Tick tock! Almost time for the new school year.",
+      "Tick tock! Every minute at Ashland counts.",
       "The clock says it's letter-hunting time!",
       "Tick... tock... tick... tock...",
       "Time flies when you're having fun at Ashland.",
@@ -3437,11 +3438,11 @@ var G = window.G = window.G || {};
       "Red, white, and blue -- right at home in green-and-white Ashland."
     ],
     "calendar": [
-      "The calendar says AUGUST. Almost the first day!",
+      "The calendar is FULL of fun things coming up!",
       "Picture day is circled in red. Practice your smile!",
       "Every day at Ashland is a good day.",
       "Somebody's birthday is on there. Maybe yours!",
-      "Flip, flip, flip... summer went fast!"
+      "Flip, flip, flip... the year goes by fast!"
     ],
     "numberline": [
       "The number line marches up the wall!",
@@ -3578,7 +3579,7 @@ var G = window.G = window.G || {};
     ],
     "cubbiesTall": [
       "Tall blue cubbies stuffed with backpacks.",
-      "Every cubby gets a student's name on day one.",
+      "Every cubby has a student's name on it.",
       "Ashland blue, floor to top.",
       "The top shelf is for tall dreams.",
       "A place for everything, everything in its place."
@@ -3670,13 +3671,13 @@ var G = window.G = window.G || {};
     "window": [
       "You can see outside! What a sunny day.",
       "A bird just flew past... was that Eddie?",
-      "The windows are sparkling clean for day one.",
-      "Summer is out there finishing up.",
+      "The windows are sparkling clean.",
+      "The clouds are drifting by out there.",
       "Best view in the school."
     ],
     "bulletinP": [
       "A bulletin board, ready for amazing student work.",
-      "It will say WELCOME BACK EAGLES very soon.",
+      "It says GO EAGLES in big letters.",
       "The border is brand new.",
       "YOUR work could be up here this year.",
       "Push pins only. No tape. The board insists."
@@ -4039,7 +4040,7 @@ var G = window.G = window.G || {};
     G.Audio.startBgm(); // stops the title theme, starts the floor theme
     showBanner('MIDDLE FLOOR');
     G.Dialogue.start([
-      { text: 'Summer is almost over, and Ashland Elementary is getting ready for the 26/27 school year...' },
+      { text: 'It looks like a normal day at Ashland Elementary...' },
       { text: '...but something is WRONG. The four golden letters of the SOAR EXPECTATIONS -- S, O, A, R -- are MISSING!' },
       { text: 'EDDIE THE EAGLE is racing around this hallway -- the MIDDLE FLOOR -- and he looks worried. Walk up to him and press almost any key -- he knows what happened!' },
       { text: 'Use the ARROW KEYS (or the d-pad) to walk. Walk into doors to enter rooms!' },
@@ -4154,7 +4155,7 @@ var G = window.G = window.G || {};
     G.Audio.stopDolly();
     if (!silent) {
       G.Dialogue.start([
-        { name: 'MRS. TODD', text: 'WHEW! That song gets me EVERY single time! Okay, okay... back to setting up my room!' }
+        { name: 'MRS. TODD', text: 'WHEW! That song gets me EVERY single time! Okay, okay... back to work!' }
       ]);
     }
   }
@@ -6833,9 +6834,9 @@ var G = window.G = window.G || {};
     ctx.font = font(8);
     ctx.fillStyle = '#9fd4e8';
     ctx.fillText(G.Lang.t('YOU ARE READY TO SOAR'), SW / 2, 140);
-    ctx.fillText(G.Lang.t('INTO THE 26/27 SCHOOL YEAR!'), SW / 2, 154);
+    ctx.fillText(G.Lang.t('EVERY DAY AT ASHLAND!'), SW / 2, 154);
     ctx.fillStyle = '#ffffff';
-    ctx.fillText(G.Lang.t('SEE YOU ON THE FIRST DAY!'), SW / 2, 176);
+    ctx.fillText(G.Lang.t('THANK YOU, EAGLE!'), SW / 2, 176);
 
     if (endingTimer > 3 && Math.floor(Date.now() / 500) % 2 === 0) {
       ctx.fillStyle = '#f7d84d';

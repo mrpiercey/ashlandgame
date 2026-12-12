@@ -150,7 +150,8 @@ var G = window.G = window.G || {};
     m.set(48, 0, 'exit');
     m.set(17, 10, 'exit');
 
-    // The bookkeeper's office has nobody in it, and the auto door signs are
+    // The bookkeeper's office has no teacher entry (Ms. Cruse stands outside
+    // it as hallway staff), and the auto door signs are
     // built from the room's teacher -- so name this one explicitly, or the
     // one door students can't open would be the only unlabelled one.
     m.extraSigns = [{ tiles: [[6, 17]], dir: 'right', roomId: 'm-eagles' }];
@@ -957,11 +958,6 @@ var G = window.G = window.G || {};
       applyOverride(maps[id], overrides[id], id);
     });
 
-    // room 233 is team-taught: Mrs. Songstad joins Mrs. Patel in there
-    if (maps['t-233'] && G.TEACHERS['t-233b']) {
-      maps['t-233'].npcs.push({ kind: 'teacher', roomId: 't-233b', x: 10, y: 7 });
-    }
-
     // Mr. Love works alongside Mr. Richards in room 216
     if (maps['t-216'] && G.TEACHERS['t-216b']) {
       maps['t-216'].npcs.push({ kind: 'teacher', roomId: 't-216b', x: 10, y: 4 });
@@ -1009,7 +1005,7 @@ var G = window.G = window.G || {};
         }
         if (!found) return;
       }
-      if (sx !== undefined) m.npcs.push({ kind: 'teacher', roomId: id, x: sx, y: sy });
+      if (sx !== undefined) m.npcs.push({ kind: 'teacher', roomId: id, x: sx, y: sy, stay: !!opts.stay });
     }
 
     // keep middle-floor staff clear of Eddie's corner (33,23), where the
@@ -1267,6 +1263,19 @@ var G = window.G = window.G || {};
       });
     });
 
+    // Ms. Cruse, the bookkeeper, stands just outside her office door and
+    // stays put -- students can't go in, so she comes out. The door's real
+    // spot comes from the (editor-made) hallway, not the addDoor above.
+    var bk = returns['m-eagles:0'];
+    if (bk && bk.map === 'middle') {
+      var bdx = bk.dir === 'right' ? 1 : bk.dir === 'left' ? -1 : 0;
+      var bdy = bk.dir === 'down' ? 1 : bk.dir === 'up' ? -1 : 0;
+      placeStaff(maps.middle, 'staff-cruse', { x: bk.x + bdx, y: bk.y + bdy, stay: true });
+      var bkNpc = maps.middle.npcs[maps.middle.npcs.length - 1];
+      if (bkNpc && bkNpc.roomId === 'staff-cruse') bkNpc.dir = bk.dir;
+    } else {
+      placeStaff(maps.middle, 'staff-cruse', { stay: true });
+    }
     // the ZELDA secret, wired last so nothing above ever walks over it
     maps[SECRET_ID] = buildSecret();
     var secretSpot = findSecretSpot(maps.middle);

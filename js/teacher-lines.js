@@ -73,7 +73,7 @@ G.TEACHER_LINES = {
     'I love going to concerts and traveling.',
     'Reading and exercising keep me busy when I am not teaching.'
   ],
-  't-215': [ // Mrs. Hill - 4th grade
+  't-214': [ // Mrs. Hill - 4th grade (moved to Room 214)
     "I'm from Bowling Green, and I went to Western Kentucky University!",
     'My dog Scooter stars in most of my stories!',
     'I play tennis! And my favorite subject to teach is math.',
@@ -175,10 +175,10 @@ G.TEACHER_LINES = {
   ],
   'custom-2': [ // Mrs. Hubbard
     'It is SO nice to meet you!',
-    'I cannot WAIT for this school year to start!',
+    'I love being part of this school!',
     'This is going to be a wonderful year at Ashland!',
     'So glad you stopped by my office. Come back any time!',
-    'New school year, new friends, new adventures. I love it!'
+    'New friends, new adventures. I love it!'
   ],
   'staff-haskins': [ // cafeteria crew
     'We cook up something tasty every single day!',
@@ -207,6 +207,13 @@ G.TEACHER_LINES = {
     'I am here to help our newest Eagles feel right at home.',
     'Story time is the best part of my day.',
     'We are going to have SO much fun this year!'
+  ],
+  'staff-cruse': [ // bookkeeper, outside her office on the middle floor
+    'I LOVE Ashland! It is the friendliest school I have ever seen.',
+    'You know what else I love? Keeping my spreadsheets ORGANIZED!',
+    'Rows, columns, and everything in its place. That is a happy spreadsheet!',
+    'I am new to Ashland this year, and it already feels like home.',
+    'This is my office right behind me. It is where the spreadsheets live!'
   ],
   'staff-kjackson': [ // district mental health specialist, top floor hallway
     'Big feelings are welcome here. ALL of them.',

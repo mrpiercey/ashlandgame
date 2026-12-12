@@ -38,8 +38,8 @@ Mrs. Wilson           Room 200                                Classroom teacher 
 Mrs. Lewis            Room 205                                Guidance Counselor
 Mrs. Myers            Room 212                                Reading Intervention Teacher
 Mrs. Smith            Room 213                                Classroom teacher - 3rd grade
-Mr. Jones             Room 214                                Classroom teacher (Room 214)
-Mrs. Hill             Room 215                                Classroom teacher - 4th grade
+Mrs. Hill             Room 214                                Classroom teacher - 4th grade
+Mrs. Songstad         Room 215                                Classroom teacher (Room 215)
 Mr. Richards          Room 216                                Special Education Teacher
 Mr. Piercey           Room 217                                Classroom teacher - 5th grade
 Ms. White             Room 218                                Classroom teacher - 5th grade
@@ -59,7 +59,7 @@ Mrs. Boaz             Room 231                                Classroom teacher 
 Mrs. Brown            Room 232                                Classroom teacher - 3rd grade
 Mrs. Patel            Room 233                                Classroom teacher (Room 233)
 Mrs. Smith            Room 235                                Classroom teacher - 3rd grade
-Mrs. Songstad         Room 233                                Co-teacher with Mrs. Patel (Room 233)
+Ms. Cruse             Middle floor hallway (by her office)    Bookkeeper (new to Ashland this year; loves Ashland and organized spreadsheets)
 Mr. Mellow            Top floor hallway (roaming)             Custodian ("one of Ashland's custodians")
 Mr. Rampulla          Top floor hallway (roaming)             Custodian ("one of Ashland's custodians")
 Mrs. Perry            Top floor hallway (roaming)             Custodian ("we keep every corner sparkling")
